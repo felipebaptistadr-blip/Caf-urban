@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="fundorr">
+  <div class="navbars">
+    <h1 class="title">Café Urban</h1>
+    <a href="home.html">
+      <img src="img/home.png" class="carrinho" width="60"> 
+    </a>
+  </div>
+
+  <div class="maincontainer">  
+    <div class="containerc">
+      <h2>carrinho</h2>
+      <ul id="listadc"></ul>
+      <p><strong>Total: R$ <span id="total">0.00</span></strong></p>
+
+      <button onclick="finalizarcompra()" class="button">Finalizar Compra</button>
+
+      <div id="recibo" style="display:none; margin-top: 20px; border: 1px solid #333; padding: 10px;">
+        <h3>Recibo</h3>
+        <ul id="itensrecibo"></ul>
+        <p><strong>Total Pago: R$ <span id="totalrecibo">0.00</span></strong></p>
+      </div>
+    </div>
+
+    <div class="container2">
+      <div class="produto">
+        <h3>latte</h3>
+        <p>R$18.00</p>
+        <button onclick="adicionaraocarrinho('latte',18)" class="button">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <h3>Chocolate quente</h3>
+        <p>R$16.00</p>
+        <button onclick="adicionaraocarrinho('Chocolate quente',16)" class="button">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <h3>Cappuccino</h3>
+        <p>R$18.00</p>
+        <button onclick="adicionaraocarrinho('Cappuccino',18)" class="button">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <h3>Espresso</h3>
+        <p>R$10.00</p>
+        <button onclick="adicionaraocarrinho('Espresso',10)" class="button">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <h3>Mocha</h3>
+        <p>R$18.00</p>
+        <button onclick="adicionaraocarrinho('Mocha',18)" class="button">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <h3>Café filtrado</h3>
+        <p>R$12.00</p>
+        <button onclick="adicionaraocarrinho('Café filtrado',12)" class="button">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <h3>Chá</h3>
+        <p>R$12.00</p>
+        <button onclick="adicionaraocarrinho('Chá',12)" class="button">Adicionar</button>
+      </div>
+
+      <div class="produto">
+        <h3>Croissan</h3>
+        <p>R$15.00</p>
+        <button onclick="adicionaraocarrinho('Croissan',15)" class="button">Adicionar</button>
+      </div>
+    </div> 
+  </div>
+
+  <script>
+    let carrinho = [];
+    let total = 0;
+
+    function adicionaraocarrinho(nome, preco) {
+      carrinho.push({ nome, preco });
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const list = document.getElementById('listadc');
+      list.innerHTML = '';
+      total = 0;
+
+      carrinho.forEach((item, index) => {
+        const li = document.createElement('li');
+        // ERRO CORRIGIDO: usar template literal (backticks) para inserir variáveis na string
+        li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+
+        // botão remover
+        const btnRemover = document.createElement('button');
+        btnRemover.textContent = 'Remover';
+        btnRemover.style.marginLeft = '10px';
+        btnRemover.onclick = () => {
+          carrinho.splice(index, 1);
+          atualizarCarrinho();
+        };
+        li.appendChild(btnRemover);
+
+        list.appendChild(li);
+        total += item.preco;
+      });
+
+      document.getElementById('total').textContent = total.toFixed(2);
+    }
+
+    function finalizarcompra() {
+      if (carrinho.length === 0) {
+        alert('Carrinho vazio!');
+        return;
+      }
+
+      const itensRecibo = document.getElementById('itensrecibo');
+      itensRecibo.innerHTML = '';
+      carrinho.forEach(item => {
+        const li = document.createElement('li');
+        // ERRO CORRIGIDO: usar template literal também aqui
+        li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+        itensRecibo.appendChild(li);
+      });
+
+      document.getElementById('totalrecibo').textContent = total.toFixed(2);
+      document.getElementById('recibo').style.display = 'block';
+
+      // limpa o carrinho
+      carrinho = [];
+      atualizarCarrinho();
+    }
+  </script>
+</body>
+</html>
